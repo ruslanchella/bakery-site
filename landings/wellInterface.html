@@ -9,38 +9,38 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #e2e8f0; }
+    body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     .input-eng {
-      background: #0f172a;
-      border: 1px solid #334155;
-      color: #f8fafc;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
       border-radius: 6px;
       padding: 6px 10px;
       font-size: 0.82rem;
       width: 100%;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .input-eng:focus {
       outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+      border-color: #0284c7;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
     }
     .tree-item {
       transition: all 0.15s ease;
     }
     .tree-item.active {
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.2), rgba(14, 165, 233, 0.05));
-      border-left: 3px solid #38bdf8;
-      color: #38bdf8;
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.12), rgba(2, 132, 199, 0.03));
+      border-left: 3px solid #0284c7;
+      color: #0369a1;
     }
     .badge-status {
       font-size: 0.68rem;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 9999px;
       font-weight: 600;
     }
@@ -49,92 +49,92 @@
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- TOP HEADER & TOOLBAR -->
-  <header class="bg-slate-900 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+  <header class="bg-white border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30 shadow-sm">
     <div class="flex items-center gap-3">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-600 to-indigo-600 flex items-center justify-center shadow-md shadow-sky-600/20">
         <i data-lucide="activity" class="w-5 h-5 text-white"></i>
       </div>
       <div>
         <div class="flex items-center gap-2">
-          <span class="font-bold text-sm sm:text-base tracking-tight text-white">НЕФТЕПОТОК 2.0</span>
-          <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 border border-sky-500/30 font-semibold">CAE Прототип</span>
+          <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900">НЕФТЕПОТОК 2.0</span>
+          <span class="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 font-semibold">CAE Прототип</span>
         </div>
-        <p class="text-[11px] text-slate-400 hidden sm:block">Динамический 1D симулятор многофазного потока (Импортозамещение OLGA)</p>
+        <p class="text-[11px] text-slate-500 hidden sm:block">Динамический 1D симулятор многофазного потока (Импортозамещение OLGA)</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
       <!-- Scenario Preset -->
-      <div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1">
-        <span class="text-[11px] text-slate-400 hidden md:inline">Сценарий:</span>
-        <select id="scenarioSelect" class="bg-transparent text-xs text-sky-300 font-medium focus:outline-none cursor-pointer">
-          <option value="esp" class="bg-slate-900">Скв. 412-бис: ЭЦН5А-125 (50 Гц)</option>
-          <option value="gaslift" class="bg-slate-900">Скв. 108: Газлифт (Qг = 45 тыс.м³/сут)</option>
-          <option value="fountain" class="bg-slate-900">Скв. 27: Фонтан + Пробковый режим</option>
+      <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
+        <span class="text-[11px] text-slate-500 hidden md:inline">Сценарий:</span>
+        <select id="scenarioSelect" class="bg-transparent text-xs text-sky-700 font-semibold focus:outline-none cursor-pointer">
+          <option value="esp" class="bg-white">Скв. 412-бис: ЭЦН5А-125 (50 Гц)</option>
+          <option value="gaslift" class="bg-white">Скв. 108: Газлифт (Qг = 45 тыс.м³/сут)</option>
+          <option value="fountain" class="bg-white">Скв. 27: Фонтан + Пробковый режим</option>
         </select>
       </div>
 
       <!-- Mode Toggle -->
-      <div class="flex bg-slate-950 rounded-lg p-0.5 border border-slate-800 text-xs">
-        <button id="btnModeSteady" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition">Steady-State</button>
-        <button id="btnModeTransient" class="px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition">Transient (Динамика)</button>
+      <div class="flex bg-slate-100 rounded-lg p-0.5 border border-slate-200 text-xs">
+        <button id="btnModeSteady" class="px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">Steady-State</button>
+        <button id="btnModeTransient" class="px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition shadow-sm cursor-pointer">Transient (Динамика)</button>
       </div>
 
       <!-- Run Simulation -->
-      <button id="btnRunSim" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-lg shadow-emerald-600/20 transition cursor-pointer">
+      <button id="btnRunSim" class="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
         <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
         <span>Запустить расчёт</span>
       </button>
 
       <!-- Architecture Map Modal Button -->
-      <button id="btnArchModal" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-700 transition cursor-pointer">
-        <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400"></i>
+      <button id="btnArchModal" class="flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-300 transition cursor-pointer">
+        <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-600"></i>
         <span class="hidden sm:inline">Архитектура ПО</span>
       </button>
     </div>
   </header>
 
   <!-- KPI SUMMARY STRIP -->
-  <div class="bg-slate-900/60 border-b border-slate-800 px-3 py-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+  <div class="bg-slate-50 border-b border-slate-200 px-3 py-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Дебит жидкости</div>
-        <div id="kpiQliq" class="font-bold text-sm text-sky-400 mono">142.5 м³/сут</div>
+        <div class="text-[10px] text-slate-500">Дебит жидкости</div>
+        <div id="kpiQliq" class="font-bold text-sm text-sky-700 mono">142.5 м³/сут</div>
       </div>
-      <i data-lucide="droplets" class="w-4 h-4 text-sky-500/60"></i>
+      <i data-lucide="droplets" class="w-4 h-4 text-sky-500"></i>
     </div>
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Дебит нефти</div>
-        <div id="kpiQoil" class="font-bold text-sm text-emerald-400 mono">96.9 т/сут</div>
+        <div class="text-[10px] text-slate-500">Дебит нефти</div>
+        <div id="kpiQoil" class="font-bold text-sm text-emerald-700 mono">96.9 т/сут</div>
       </div>
-      <i data-lucide="fuel" class="w-4 h-4 text-emerald-500/60"></i>
+      <i data-lucide="fuel" class="w-4 h-4 text-emerald-500"></i>
     </div>
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Забойное Pзаб</div>
-        <div id="kpiPwf" class="font-bold text-sm text-amber-400 mono">114.2 бар</div>
+        <div class="text-[10px] text-slate-500">Забойное Pзаб</div>
+        <div id="kpiPwf" class="font-bold text-sm text-amber-700 mono">114.2 бар</div>
       </div>
-      <i data-lucide="gauge" class="w-4 h-4 text-amber-500/60"></i>
+      <i data-lucide="gauge" class="w-4 h-4 text-amber-500"></i>
     </div>
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Устьевое Pуст / Tуст</div>
-        <div id="kpiWh" class="font-bold text-sm text-slate-200 mono">18.4 бар / 21°C</div>
+        <div class="text-[10px] text-slate-500">Устьевое Pуст / Tуст</div>
+        <div id="kpiWh" class="font-bold text-sm text-slate-800 mono">18.4 бар / 21°C</div>
       </div>
-      <i data-lucide="thermometer" class="w-4 h-4 text-rose-400/60"></i>
+      <i data-lucide="thermometer" class="w-4 h-4 text-rose-500"></i>
     </div>
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Режим потока (устье)</div>
-        <div id="kpiRegime" class="font-bold text-xs text-purple-400">Пузырьково-снарядный</div>
+        <div class="text-[10px] text-slate-500">Режим потока (устье)</div>
+        <div id="kpiRegime" class="font-bold text-xs text-purple-700">Пузырьково-снарядный</div>
       </div>
-      <i data-lucide="waves" class="w-4 h-4 text-purple-500/60"></i>
+      <i data-lucide="waves" class="w-4 h-4 text-purple-500"></i>
     </div>
-    <div class="bg-slate-950/80 border border-slate-800/80 rounded-lg px-2.5 py-1.5 flex items-center justify-between">
+    <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex items-center justify-between shadow-2xs">
       <div>
-        <div class="text-[10px] text-slate-400">Осложнения (Flow Assurance)</div>
-        <div id="kpiRisk" class="font-bold text-xs text-amber-400">Риск парафина &lt; 380м</div>
+        <div class="text-[10px] text-slate-500">Осложнения (Flow Assurance)</div>
+        <div id="kpiRisk" class="font-bold text-xs text-amber-700">Риск парафина &lt; 380м</div>
       </div>
       <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
     </div>
@@ -144,24 +144,24 @@
   <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
 
     <!-- LEFT SIDEBAR: MODEL EXPLORER TREE -->
-    <aside class="lg:col-span-3 xl:col-span-2 bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col">
-      <div class="px-3 py-2.5 border-b border-slate-800 flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Дерево модели (Окна)</span>
-        <span class="text-[10px] text-slate-500 mono">9 модулей</span>
+    <aside class="lg:col-span-3 xl:col-span-2 bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col">
+      <div class="px-3 py-2.5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Дерево модели (Окна)</span>
+        <span class="text-[10px] text-slate-400 mono">9 модулей</span>
       </div>
       <nav id="moduleTree" class="p-1.5 space-y-0.5 overflow-x-auto lg:overflow-y-auto flex lg:block gap-1">
         <!-- Populated by JS -->
       </nav>
-      <div class="hidden lg:block mt-auto p-3 border-t border-slate-800 bg-slate-950/50 text-[11px] text-slate-400 space-y-1">
-        <div class="flex justify-between"><span>Расчётная сетка:</span><span id="sidebarCells" class="text-slate-200 mono">64 ячеек</span></div>
-        <div class="flex justify-between"><span>Корреляция:</span><span class="text-sky-400 mono">OLGA-S / Beggs</span></div>
-        <div class="flex justify-between"><span>Статус решателя:</span><span id="solverStatusBadge" class="text-emerald-400 font-semibold">Сходимость OK</span></div>
+      <div class="hidden lg:block mt-auto p-3 border-t border-slate-200 bg-slate-50 text-[11px] text-slate-600 space-y-1">
+        <div class="flex justify-between"><span>Расчётная сетка:</span><span id="sidebarCells" class="text-slate-900 font-medium mono">64 ячеек</span></div>
+        <div class="flex justify-between"><span>Корреляция:</span><span class="text-sky-700 font-medium mono">OLGA-S / Beggs</span></div>
+        <div class="flex justify-between"><span>Статус решателя:</span><span id="solverStatusBadge" class="text-emerald-700 font-semibold">Сходимость OK</span></div>
       </div>
     </aside>
 
     <!-- CENTER-LEFT: ACTIVE MODULE WINDOW (PARAMETERS & TABLES) -->
-    <main class="lg:col-span-5 xl:col-span-6 bg-slate-950 p-3 sm:p-4 overflow-y-auto border-b lg:border-b-0 lg:border-r border-slate-800">
-      <div id="moduleHeader" class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+    <main class="lg:col-span-5 xl:col-span-6 bg-slate-100/70 p-3 sm:p-4 overflow-y-auto border-b lg:border-b-0 lg:border-r border-slate-200">
+      <div id="moduleHeader" class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
         <!-- Populated by JS -->
       </div>
       <div id="moduleBody" class="space-y-4">
@@ -170,61 +170,60 @@
     </main>
 
     <!-- RIGHT PANEL: LIVE WELLBORE SCHEMATIC & QUICK CHARTS -->
-    <section class="lg:col-span-4 bg-slate-900/50 p-3 sm:p-4 flex flex-col gap-3 overflow-y-auto">
+    <section class="lg:col-span-4 bg-white p-3 sm:p-4 flex flex-col gap-3 overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-          <i data-lucide="compass" class="w-4 h-4 text-sky-400"></i>
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4 text-sky-600"></i>
           Интерактивная схема скважины
         </h3>
         <div class="flex gap-1 text-[11px]">
-          <button id="btnViewSchematic" class="px-2 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer">Схема</button>
-          <button id="btnViewQuickChart" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white cursor-pointer">Профиль P/T</button>
+          <button id="btnViewSchematic" class="px-2.5 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer">Схема</button>
+          <button id="btnViewQuickChart" class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Профиль P/T</button>
         </div>
       </div>
 
       <!-- Wellbore Schematic SVG Container -->
-      <div id="schematicContainer" class="bg-slate-950 border border-slate-800 rounded-xl p-2 flex flex-col items-center justify-center relative min-h-[380px]">
-        <svg id="wellboreSvg" viewBox="0 0 360 440" class="w-full max-w-[360px] h-auto select-none"></svg>
-        <div id="svgTooltip" class="hidden absolute bottom-2 left-2 right-2 bg-slate-900/95 border border-sky-500/40 rounded-lg p-2 text-[11px] text-slate-200 shadow-xl"></div>
+      <div id="schematicContainer" class="bg-slate-50 border border-slate-200 rounded-xl p-2 flex flex-col items-center justify-center relative min-h-[390px]">
+        <svg id="wellboreSvg" viewBox="0 0 360 445" class="w-full max-w-[360px] h-auto select-none"></svg>
       </div>
 
-      <!-- Quick Profile Chart Container (Hidden by default on desktop toggle) -->
-      <div id="quickChartContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3">
-        <div class="text-xs font-medium text-slate-300 mb-2">Распределение давления и температуры по стволу (MD)</div>
+      <!-- Quick Profile Chart Container -->
+      <div id="quickChartContainer" class="hidden bg-white border border-slate-200 rounded-xl p-3">
+        <div class="text-xs font-semibold text-slate-700 mb-2">Распределение давления и температуры по стволу (MD)</div>
         <div class="relative h-72">
           <canvas id="quickProfileChart"></canvas>
         </div>
       </div>
 
       <!-- Solver Console Log -->
-      <div class="bg-slate-950 border border-slate-800 rounded-xl p-2.5 mt-auto">
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 mt-auto">
         <div class="flex items-center justify-between mb-1.5">
-          <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-400"></i> Журнал решателя (Solver Log)
+          <span class="text-[11px] font-semibold text-slate-600 uppercase tracking-wider flex items-center gap-1">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-600"></i> Журнал решателя (Solver Log)
           </span>
           <span id="simTimer" class="text-[10px] mono text-slate-500">t = 3600 с</span>
         </div>
-        <div id="solverLog" class="mono text-[11px] text-slate-300 space-y-0.5 max-h-28 overflow-y-auto leading-relaxed">
-          <div><span class="text-slate-500">[00:00.1]</span> Инициализация 1D сетки: 64 контрольных объёма.</div>
-          <div><span class="text-slate-500">[00:00.4]</span> PVT-таблица загружена (Black-Oil, Rs = 92 м³/м³).</div>
-          <div><span class="text-emerald-400">[00:01.2]</span> Расчёт завершён. Невязка массы: 1.4e-6.</div>
+        <div id="solverLog" class="mono text-[11px] text-slate-700 space-y-0.5 max-h-28 overflow-y-auto leading-relaxed">
+          <div><span class="text-slate-400">[00:00.1]</span> Инициализация 1D сетки: 64 контрольных объёма.</div>
+          <div><span class="text-slate-400">[00:00.4]</span> PVT-таблица загружена (Black-Oil, Rs = 92 м³/м³).</div>
+          <div><span class="text-emerald-700 font-medium">[00:01.2]</span> Расчёт завершён. Невязка массы: 1.4e-6.</div>
         </div>
       </div>
     </section>
   </div>
 
   <!-- ARCHITECTURE & TZ MODAL -->
-  <div id="archModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl">
-      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+  <div id="archModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50 rounded-t-2xl">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="layers" class="w-5 h-5 text-amber-400"></i>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-amber-600"></i>
             Структурная архитектура ПО (Техническое задание для разработки)
           </h2>
-          <p class="text-xs text-slate-400">Декомпозиция окон, входных параметров, физических моделей и выходных данных</p>
+          <p class="text-xs text-slate-500">Декомпозиция окон, входных параметров, физических моделей и выходных данных</p>
         </div>
-        <button id="btnCloseArch" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+        <button id="btnCloseArch" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -235,7 +234,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-slate-800 border border-sky-500/50 text-white px-4 py-2.5 rounded-xl shadow-2xl text-xs flex items-center gap-2">
+  <div id="toast" class="hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-xl text-xs flex items-center gap-2">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
     <span id="toastText">Параметры обновлены</span>
   </div>
@@ -243,10 +242,9 @@
   <script>
     // ==================== STATE MODEL ====================
     const state = {
-      activeModule: 'topology',
+      activeModule: 'equipment',
       mode: 'transient',
       scenario: 'esp',
-      // 1. Geometry & Trajectory
       trajectory: [
         { md: 0, tvd: 0, inc: 0, azi: 0 },
         { md: 600, tvd: 600, inc: 1.2, azi: 45 },
@@ -261,7 +259,6 @@
         { name: 'Колонна НКТ (основная)', od: 73.0, id: 62.0, top: 0, bottom: 2150, rough: 25 }
       ],
       mesh: { minLen: 5, maxLen: 50, refineEsp: true, refineChoke: true, cells: 64 },
-      // 2. PVT & Fluid
       pvt: {
         model: 'blackoil',
         oilDensity: 845,
@@ -274,7 +271,6 @@
         wat: 24.5,
         emulsionModel: 'Brinkman'
       },
-      // 3. Rock & Thermal
       thermal: {
         surfaceTemp: 4.0,
         geothermGrad: 3.1,
@@ -288,7 +284,6 @@
           { from: 1800, to: 2500, rock: 'Песчаник продуктивный', lambda: 2.85, cp: 850, rho: 2510 }
         ]
       },
-      // 4. Boundary Conditions & IPR
       bc: {
         iprModel: 'vogel',
         pRes: 235,
@@ -301,9 +296,8 @@
         flowlineLen: 850,
         flowlineId: 102
       },
-      // 5. Equipment
       equipment: {
-        liftType: 'esp', // 'esp' | 'gaslift' | 'fountain'
+        liftType: 'esp',
         espModel: 'ЭЦН5А-125-2000',
         espDepth: 1920,
         espFreq: 50,
@@ -312,10 +306,26 @@
         glDepth: 1750,
         glRate: 45,
         glValveDiam: 6.4,
+        glKickoffValves: 3,
         chokeDiam: 14.0,
-        packerDepth: 2130
+        // Expanded Downhole Completion Equipment
+        packerEnabled: true,
+        packerType: 'Гидравлический (ПРО-ЯДЖ)',
+        packerDepth: 2130,
+        scssvEnabled: true,
+        scssvDepth: 240,
+        scssvState: 'open', // 'open' | 'closed'
+        checkValveEnabled: true,
+        checkValveDepth: 1890,
+        ssdEnabled: false,
+        ssdDepth: 1620,
+        ssdState: 'closed', // 'closed' | 'open'
+        heaterEnabled: false,
+        heaterType: 'cable', // 'cable' | 'inhibitor_wax' | 'inhibitor_hydrate'
+        heaterDepth: 650,
+        heaterPower: 45, // Вт/м или л/сут
+        tmsEnabled: true
       },
-      // 6. Solver
       solver: {
         physics: 'twofluid',
         correlation: 'OLGA-S',
@@ -333,7 +343,7 @@
       { id: 'pvt', num: '3', name: 'Флюиды и PVT', icon: 'flask-conical', desc: 'Black-Oil / EOS, плотность, ГФ, обводнённость, вязкость' },
       { id: 'thermal', num: '4', name: 'Породы и теплообмен', icon: 'thermometer-sun', desc: 'Геотермия, литология, мерзлота, затруб, U-value' },
       { id: 'bc', num: '5', name: 'Приток и ГУ (IPR/BC)', icon: 'arrow-down-up', desc: 'Пластовое давление, модели притока, устье и шлейф' },
-      { id: 'equipment', num: '6', name: 'Оборудование', icon: 'cpu', desc: 'ЭЦН (напор/КПД), газлифт, пакер, штуцер, сепаратор' },
+      { id: 'equipment', num: '6', name: 'Оборудование и компоновка', icon: 'cpu', desc: 'ЭЦН/газлифт, пакер, ПКО/клапаны, греющий кабель, штуцер' },
       { id: 'solver', num: '7', name: 'Решатель и сетка', icon: 'sliders-horizontal', desc: 'Численная схема, шаг времени, CFL, корреляции' },
       { id: 'results', num: '8', name: 'Графики и профили', icon: 'line-chart', desc: 'Профили P/T/Holdup по стволу, динамика, Узловой анализ' },
       { id: 'assurance', num: '9', name: 'Риски (Flow Assurance)', icon: 'shield-alert', desc: 'Гидраты, парафины (WAT), эрозия, пробкообразование' }
@@ -342,7 +352,7 @@
     let activeCharts = [];
     let quickChartInstance = null;
 
-    // ==================== CALCULATION ENGINE (SIMPLIFIED PHYSICS FOR DEMO) ====================
+    // ==================== CALCULATION ENGINE ====================
     function computeSimulation() {
       const { bc, pvt, equipment, thermal, trajectory } = state;
       const maxTvd = trajectory[trajectory.length - 1].tvd;
@@ -350,34 +360,43 @@
       const wctFrac = pvt.wct / 100;
       const rhoMix = pvt.oilDensity * (1 - wctFrac) + pvt.waterDensity * wctFrac;
 
-      // Lift boost
+      // Check SCSSV shut-in
+      const isShutIn = equipment.scssvEnabled && equipment.scssvState === 'closed';
+
       let liftDeltaP = 0;
-      let qTarget = 0;
-      if (equipment.liftType === 'esp') {
-        const freqRatio = equipment.espFreq / 50;
-        liftDeltaP = 115 * Math.pow(freqRatio, 2);
-      } else if (equipment.liftType === 'gaslift') {
-        liftDeltaP = 48 * (1 - Math.exp(-equipment.glRate / 35));
+      if (!isShutIn) {
+        if (equipment.liftType === 'esp') {
+          const freqRatio = equipment.espFreq / 50;
+          liftDeltaP = 115 * Math.pow(freqRatio, 2);
+        } else if (equipment.liftType === 'gaslift') {
+          liftDeltaP = 48 * (1 - Math.exp(-equipment.glRate / 35));
+        }
       }
 
-      // Choke & wellhead resistance
       const chokeFactor = Math.pow(14 / Math.max(4, equipment.chokeDiam), 1.4);
       const hydroStatic = (rhoMix * 9.81 * maxTvd) / 1e5 * (equipment.liftType === 'gaslift' ? 0.68 : 0.82);
 
-      let pwf = Math.max(35, Math.min(bc.pRes - 5, bc.pWh * chokeFactor * 0.8 + hydroStatic - liftDeltaP));
-      // Vogel / Linear IPR
+      let pwf = isShutIn
+        ? bc.pRes
+        : Math.max(35, Math.min(bc.pRes - 5, bc.pWh * chokeFactor * 0.8 + hydroStatic - liftDeltaP));
+
       let qLiq = 0;
-      if (bc.iprModel === 'linear') {
-        qLiq = bc.pi * (bc.pRes - pwf);
-      } else {
-        const qMax = (bc.pi * bc.pRes) / 1.8;
-        const ratio = pwf / bc.pRes;
-        qLiq = qMax * (1 - 0.2 * ratio - 0.8 * ratio * ratio);
+      if (!isShutIn) {
+        if (bc.iprModel === 'linear') {
+          qLiq = bc.pi * (bc.pRes - pwf);
+        } else {
+          const qMax = (bc.pi * bc.pRes) / 1.8;
+          const ratio = pwf / bc.pRes;
+          qLiq = qMax * (1 - 0.2 * ratio - 0.8 * ratio * ratio);
+        }
+        qLiq = Math.max(12, qLiq / (1 + bc.skin * 0.05));
+        if (equipment.ssdEnabled && equipment.ssdState === 'open') {
+          qLiq *= 0.82; // Циркуляционный клапан открыт — частичная потеря депрессии
+        }
       }
-      qLiq = Math.max(12, qLiq / (1 + bc.skin * 0.05));
+
       const qOilTons = qLiq * (1 - wctFrac) * (pvt.oilDensity / 1000);
 
-      // Profile along MD (10 points)
       const nPts = 12;
       const mdPts = [], tvdPts = [], pPts = [], tFluidPts = [], tRockPts = [], holdupPts = [];
       for (let i = 0; i <= nPts; i++) {
@@ -390,14 +409,18 @@
         const tRock = thermal.surfaceTemp + (tvd / 100) * thermal.geothermGrad;
         tRockPts.push(Number(tRock.toFixed(1)));
 
-        // Fluid temp stays warmer due to flowrate & annulus insulation
         const uPenalty = thermal.annulusFluid === 'gas' ? 0.65 : thermal.annulusFluid === 'tlt' ? 0.45 : 1.0;
-        const tFluid = tRock + (bc.tRes - tRock) * Math.exp(-2.2 * uPenalty * (1 - frac)) * 0.35 + (equipment.liftType === 'esp' && md < equipment.espDepth ? 4.5 : 0);
-        tFluidPts.push(Number(Math.min(bc.tRes, tFluid).toFixed(1)));
+        let tFluid = isShutIn
+          ? tRock
+          : tRock + (bc.tRes - tRock) * Math.exp(-2.2 * uPenalty * (1 - frac)) * 0.35 + (equipment.liftType === 'esp' && md < equipment.espDepth ? 4.5 : 0);
 
-        // Pressure profile with ESP jump
+        if (equipment.heaterEnabled && equipment.heaterType === 'cable' && md <= equipment.heaterDepth) {
+          tFluid += (equipment.heaterPower / 10) * (1 - md / (equipment.heaterDepth * 1.3));
+        }
+        tFluidPts.push(Number(Math.min(bc.tRes + 15, tFluid).toFixed(1)));
+
         let p = bc.pWh + (pwf - bc.pWh) * frac;
-        if (equipment.liftType === 'esp') {
+        if (!isShutIn && equipment.liftType === 'esp') {
           if (md < equipment.espDepth) {
             p = bc.pWh + ((pwf + liftDeltaP * 0.6 - bc.pWh) * (md / equipment.espDepth));
           } else {
@@ -407,15 +430,14 @@
         }
         pPts.push(Number(Math.max(1, p).toFixed(1)));
 
-        // Gas holdup (higher near wellhead where P < Pb)
         const gasFrac = p < pvt.pb ? Math.min(0.85, (1 - p / pvt.pb) * 0.65 + (equipment.liftType === 'gaslift' && md < equipment.glDepth ? 0.22 : 0)) : 0.04;
         holdupPts.push(Number((1 - gasFrac).toFixed(2)));
       }
 
-      // Wax risk depth
       const tWh = tFluidPts[0];
       let waxDepth = 0;
-      if (tWh < pvt.wat) {
+      const waxInhibited = equipment.heaterEnabled && equipment.heaterType === 'inhibitor_wax';
+      if (tWh < pvt.wat && !waxInhibited) {
         for (let i = 0; i < tFluidPts.length; i++) {
           if (tFluidPts[i] >= pvt.wat) {
             waxDepth = mdPts[i];
@@ -425,9 +447,11 @@
         if (waxDepth === 0) waxDepth = maxMd;
       }
 
-      const regime = holdupPts[0] < 0.45 ? 'Кольцевой / Снарядный' : holdupPts[0] < 0.72 ? 'Пузырьково-снарядный' : 'Пузырьковый';
+      const regime = isShutIn
+        ? 'Скважина остановлена (ПКО закрыт)'
+        : holdupPts[0] < 0.45 ? 'Кольцевой / Снарядный' : holdupPts[0] < 0.72 ? 'Пузырьково-снарядный' : 'Пузырьковый';
 
-      return { qLiq, qOilTons, pwf, tWh, regime, waxDepth, mdPts, tvdPts, pPts, tFluidPts, tRockPts, holdupPts, liftDeltaP };
+      return { qLiq, qOilTons, pwf, tWh, regime, waxDepth, waxInhibited, isShutIn, mdPts, tvdPts, pPts, tFluidPts, tRockPts, holdupPts, liftDeltaP };
     }
 
     // ==================== RENDER FUNCTIONS ====================
@@ -446,8 +470,8 @@
     function renderTree() {
       const tree = document.getElementById('moduleTree');
       tree.innerHTML = modules.map(m => `
-        <button data-mod="${m.id}" class="tree-item w-full text-left px-2.5 py-2 rounded-lg flex items-center gap-2 text-xs whitespace-nowrap lg:whitespace-normal cursor-pointer ${state.activeModule === m.id ? 'active font-semibold' : 'text-slate-300 hover:bg-slate-800/70'}">
-          <span class="w-4 h-4 rounded bg-slate-800 text-[10px] flex items-center justify-center text-slate-400 mono shrink-0">${m.num}</span>
+        <button data-mod="${m.id}" class="tree-item w-full text-left px-2.5 py-2 rounded-lg flex items-center gap-2 text-xs whitespace-nowrap lg:whitespace-normal cursor-pointer ${state.activeModule === m.id ? 'active font-semibold' : 'text-slate-600 hover:bg-slate-100'}">
+          <span class="w-4 h-4 rounded bg-slate-100 border border-slate-200 text-[10px] flex items-center justify-center text-slate-500 mono shrink-0">${m.num}</span>
           <i data-lucide="${m.icon}" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="truncate">${m.name}</span>
         </button>
@@ -468,12 +492,15 @@
       document.getElementById('kpiWh').textContent = `${state.bc.pWh.toFixed(1)} бар / ${sim.tWh.toFixed(1)}°C`;
       document.getElementById('kpiRegime').textContent = sim.regime;
       const riskEl = document.getElementById('kpiRisk');
-      if (sim.waxDepth > 0) {
+      if (sim.waxInhibited) {
+        riskEl.textContent = 'Подавлено ингибитором';
+        riskEl.className = 'font-bold text-xs text-emerald-700';
+      } else if (sim.waxDepth > 0) {
         riskEl.textContent = `Парафин 0–${sim.waxDepth} м`;
-        riskEl.className = 'font-bold text-xs text-amber-400';
+        riskEl.className = 'font-bold text-xs text-amber-700';
       } else {
         riskEl.textContent = 'Осложнений нет';
-        riskEl.className = 'font-bold text-xs text-emerald-400';
+        riskEl.className = 'font-bold text-xs text-emerald-700';
       }
       document.getElementById('sidebarCells').textContent = `${state.mesh.cells} ячеек`;
     }
@@ -482,76 +509,109 @@
       const svg = document.getElementById('wellboreSvg');
       const eq = state.equipment;
       const maxMd = state.trajectory[state.trajectory.length - 1].md;
-      const espY = 70 + (eq.espDepth / maxMd) * 290;
-      const packerY = 70 + (eq.packerDepth / maxMd) * 290;
-      const glY = 70 + (eq.glDepth / maxMd) * 290;
+      const mapY = (md) => 65 + Math.min(1, Math.max(0, md / maxMd)) * 295;
+
+      const espY = mapY(eq.espDepth);
+      const packerY = mapY(eq.packerDepth);
+      const glY = mapY(eq.glDepth);
+      const scssvY = mapY(eq.scssvDepth);
+      const cvY = mapY(eq.checkValveDepth);
+      const ssdY = mapY(eq.ssdDepth);
+      const heaterY = mapY(eq.heaterDepth);
 
       svg.innerHTML = `
         <defs>
-          <linearGradient id="rockGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="15%" stop-color="#0f2942"/>
-            <stop offset="55%" stop-color="#1e2436"/>
-            <stop offset="100%" stop-color="#451a1a"/>
+          <linearGradient id="rockGradLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="16%" stop-color="#f1f5f9"/>
+            <stop offset="65%" stop-color="#e2e8f0"/>
+            <stop offset="100%" stop-color="#fee2e2"/>
           </linearGradient>
-          <linearGradient id="fluidGrad" x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id="fluidGradLight" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stop-color="#0284c7"/>
             <stop offset="60%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
           </linearGradient>
         </defs>
 
         <!-- Rock strata background -->
-        <rect x="20" y="65" width="320" height="350" rx="8" fill="url(#rockGrad)" stroke="#334155" stroke-width="1"/>
+        <rect x="18" y="65" width="324" height="358" rx="8" fill="url(#rockGradLight)" stroke="#cbd5e1" stroke-width="1.2"/>
         <!-- Permafrost layer -->
-        <rect x="20" y="65" width="320" height="24" rx="4" fill="#0ea5e9" fill-opacity="0.18"/>
-        <text x="28" y="81" fill="#7dd3fc" font-size="9" font-family="Inter">Вечная мерзлота (0–${state.thermal.permafrostDepth} м)</text>
-        <text x="28" y="175" fill="#94a3b8" font-size="9">Глины / Алевролиты</text>
-        <text x="28" y="406" fill="#fca5a5" font-size="9" font-weight="600">Пласт: Pпл = ${state.bc.pRes} бар, Tпл = ${state.bc.tRes}°C</text>
+        <rect x="18" y="65" width="324" height="24" rx="4" fill="#bae6fd" fill-opacity="0.55"/>
+        <text x="26" y="80" fill="#0369a1" font-size="9" font-weight="600" font-family="Inter">Мерзлота (0–${state.thermal.permafrostDepth} м)</text>
+        <text x="26" y="185" fill="#64748b" font-size="9">Глины / Алевролиты</text>
+        <text x="26" y="410" fill="#b91c1c" font-size="9" font-weight="600">Пласт: Pпл = ${state.bc.pRes} бар, Tпл = ${state.bc.tRes}°C</text>
 
         <!-- Wellhead Christmas Tree -->
-        <rect x="164" y="25" width="32" height="40" rx="3" fill="#475569" stroke="#94a3b8"/>
-        <line x1="142" y1="40" x2="225" y2="40" stroke="#94a3b8" stroke-width="4"/>
+        <rect x="164" y="25" width="32" height="40" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.2"/>
+        <line x1="142" y1="40" x2="225" y2="40" stroke="#475569" stroke-width="4"/>
         <!-- Choke symbol -->
-        <polygon points="225,33 240,40 225,47" fill="#f59e0b"/>
-        <polygon points="255,33 240,40 255,47" fill="#f59e0b"/>
-        <line x1="255" y1="40" x2="320" y2="40" stroke="#38bdf8" stroke-width="3"/>
-        <text x="225" y="26" fill="#fbbf24" font-size="9" font-family="JetBrains Mono">Штуцер ${eq.chokeDiam} мм</text>
-        <text x="262" y="55" fill="#38bdf8" font-size="9" font-family="JetBrains Mono">Шлейф → Сеп. (${state.bc.pSep} бар)</text>
-        <text x="50" y="42" fill="#e2e8f0" font-size="10" font-weight="600">Pуст = ${state.bc.pWh} бар</text>
+        <polygon points="225,33 240,40 225,47" fill="#d97706"/>
+        <polygon points="255,33 240,40 255,47" fill="#d97706"/>
+        <line x1="255" y1="40" x2="322" y2="40" stroke="#0284c7" stroke-width="3"/>
+        <text x="220" y="26" fill="#b45309" font-size="9" font-weight="600" font-family="JetBrains Mono">Штуцер ${eq.chokeDiam} мм</text>
+        <text x="258" y="54" fill="#0369a1" font-size="8.5" font-family="JetBrains Mono">Шлейф → ${state.bc.pSep} бар</text>
+        <text x="36" y="43" fill="#0f172a" font-size="10" font-weight="700">Pуст = ${state.bc.pWh} бар</text>
 
         <!-- Production Casing -->
-        <rect x="148" y="65" width="64" height="330" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+        <rect x="148" y="65" width="64" height="330" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
         <!-- Tubing (NKT) -->
-        <rect x="168" y="65" width="24" height="260" fill="url(#fluidGrad)" fill-opacity="0.75" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect x="168" y="65" width="24" height="265" fill="url(#fluidGradLight)" fill-opacity="${sim.isShutIn ? '0.25' : '0.72'}" stroke="#334155" stroke-width="1.5"/>
 
-        <!-- Perforation Zone -->
-        <rect x="145" y="360" width="70" height="30" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444" stroke-dasharray="3,2"/>
-        <text x="222" y="378" fill="#fca5a5" font-size="9" font-family="JetBrains Mono">Перфорация (${maxMd} м)</text>
+        <!-- Heater / Chemical Capillary -->
+        ${eq.heaterEnabled ? `
+          <line x1="164" y1="65" x2="164" y2="${heaterY}" stroke="${eq.heaterType === 'cable' ? '#e11d48' : '#059669'}" stroke-width="2.5" stroke-dasharray="4,2"/>
+          <circle cx="164" cy="${heaterY}" r="3.5" fill="${eq.heaterType === 'cable' ? '#e11d48' : '#059669'}"/>
+          <text x="26" y="${heaterY + 3}" fill="${eq.heaterType === 'cable' ? '#be123c' : '#047857'}" font-size="8.5" font-weight="600">${eq.heaterType === 'cable' ? `Греющий кабель (${eq.heaterDepth}м)` : `Ингибитор (${eq.heaterDepth}м)`}</text>
+        ` : ''}
+
+        <!-- SCSSV (Клапан-отсекатель) -->
+        ${eq.scssvEnabled ? `
+          <rect x="166" y="${scssvY - 5}" width="28" height="10" rx="2" fill="${eq.scssvState === 'open' ? '#0284c7' : '#dc2626'}" stroke="#fff" stroke-width="1"/>
+          <text x="216" y="${scssvY + 3}" fill="${eq.scssvState === 'open' ? '#0369a1' : '#dc2626'}" font-size="8.5" font-weight="600">ПКО (${eq.scssvDepth}м: ${eq.scssvState === 'open' ? 'Откр.' : 'ЗАКР.'})</text>
+        ` : ''}
+
+        <!-- SSD (Циркуляционный клапан) -->
+        ${eq.ssdEnabled ? `
+          <rect x="166" y="${ssdY - 4}" width="28" height="8" fill="#7c3aed" stroke="#fff" stroke-width="1"/>
+          <text x="216" y="${ssdY + 3}" fill="#6d28d9" font-size="8.5" font-weight="600">SSD-клапан (${eq.ssdDepth}м)</text>
+        ` : ''}
+
+        <!-- Check Valve (Обратный клапан) -->
+        ${eq.checkValveEnabled ? `
+          <polygon points="173,${cvY + 5} 180,${cvY - 5} 187,${cvY + 5}" fill="#0f766e" stroke="#fff" stroke-width="0.8"/>
+          <text x="26" y="${cvY + 3}" fill="#0f766e" font-size="8.5" font-weight="600">Обратный клапан (${eq.checkValveDepth}м)</text>
+        ` : ''}
 
         <!-- Packer -->
-        <rect x="150" y="${packerY}" width="18" height="10" fill="#f59e0b" stroke="#fff" stroke-width="0.7"/>
-        <rect x="192" y="${packerY}" width="18" height="10" fill="#f59e0b" stroke="#fff" stroke-width="0.7"/>
-        <text x="216" y="${packerY + 8}" fill="#fcd34d" font-size="9">Пакер (${eq.packerDepth} м)</text>
+        ${eq.packerEnabled ? `
+          <rect x="150" y="${packerY}" width="18" height="10" fill="#d97706" stroke="#78350f" stroke-width="0.8"/>
+          <rect x="192" y="${packerY}" width="18" height="10" fill="#d97706" stroke="#78350f" stroke-width="0.8"/>
+          <text x="216" y="${packerY + 8}" fill="#b45309" font-size="9" font-weight="600">Пакер (${eq.packerDepth} м)</text>
+        ` : ''}
 
+        <!-- Lift Equipment -->
         ${eq.liftType === 'esp' ? `
-          <!-- ESP Pump -->
-          <rect x="164" y="${espY - 16}" width="32" height="36" rx="4" fill="#10b981" stroke="#ecfdf5" stroke-width="1.5" class="cursor-pointer"/>
+          <rect x="164" y="${espY - 15}" width="32" height="34" rx="4" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
           <text x="180" y="${espY + 5}" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">ЭЦН</text>
-          <text x="204" y="${espY}" fill="#34d399" font-size="9" font-family="JetBrains Mono">${eq.espModel}</text>
-          <text x="204" y="${espY + 11}" fill="#6ee7b7" font-size="8" font-family="JetBrains Mono">${eq.espFreq} Гц | +${sim.liftDeltaP.toFixed(0)} бар</text>
+          <text x="216" y="${espY - 1}" fill="#047857" font-size="8.5" font-weight="600" font-family="JetBrains Mono">${eq.espModel}</text>
+          <text x="216" y="${espY + 10}" fill="#059669" font-size="8" font-family="JetBrains Mono">${eq.espFreq} Гц | +${sim.liftDeltaP.toFixed(0)} бар</text>
+          ${eq.tmsEnabled ? `<circle cx="180" cy="${espY + 23}" r="3.5" fill="#0284c7" stroke="#fff" stroke-width="1"/><text x="26" y="${espY + 25}" fill="#0369a1" font-size="8">ТМС (P/T приём)</text>` : ''}
         ` : eq.liftType === 'gaslift' ? `
-          <!-- Gas-lift Valve -->
-          <circle cx="192" cy="${glY}" r="6" fill="#a855f7" stroke="#fff" stroke-width="1.2"/>
-          <path d="M 155 ${glY - 25} L 155 ${glY} L 168 ${glY}" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="3,2"/>
-          <text x="204" y="${glY + 3}" fill="#d8b4fe" font-size="9" font-family="JetBrains Mono">ГЛ-клапан (${eq.glDepth} м)</text>
-          <text x="45" y="${glY}" fill="#c084fc" font-size="9" font-family="JetBrains Mono">Qг=${eq.glRate} тыс.м³</text>
+          <circle cx="192" cy="${glY}" r="6" fill="#9333ea" stroke="#fff" stroke-width="1.2"/>
+          <path d="M 155 ${glY - 25} L 155 ${glY} L 168 ${glY}" fill="none" stroke="#9333ea" stroke-width="2" stroke-dasharray="3,2"/>
+          <text x="216" y="${glY + 3}" fill="#7e22ce" font-size="8.5" font-weight="600" font-family="JetBrains Mono">ГЛ-клапан (${eq.glDepth} м)</text>
+          <text x="34" y="${glY}" fill="#7e22ce" font-size="8.5" font-family="JetBrains Mono">Qг=${eq.glRate} тыс.м³</text>
         ` : `
-          <text x="204" y="210" fill="#38bdf8" font-size="9">Фонтанная эксплуатация</text>
+          <text x="216" y="210" fill="#0369a1" font-size="9" font-weight="600">Фонтанный режим</text>
         `}
 
+        <!-- Perforation Zone -->
+        <rect x="145" y="362" width="70" height="28" fill="#ef4444" fill-opacity="0.18" stroke="#dc2626" stroke-dasharray="3,2"/>
+        <text x="220" y="379" fill="#b91c1c" font-size="8.5" font-weight="600" font-family="JetBrains Mono">Перфорация (${maxMd} м)</text>
+
         <!-- Pwf label -->
-        <text x="30" y="362" fill="#fbbf24" font-size="10" font-weight="600" font-family="JetBrains Mono">Pзаб = ${sim.pwf.toFixed(1)} бар</text>
+        <text x="28" y="378" fill="#b45309" font-size="10" font-weight="700" font-family="JetBrains Mono">Pзаб = ${sim.pwf.toFixed(1)} бар</text>
       `;
     }
 
@@ -563,19 +623,19 @@
         data: {
           labels: sim.mdPts.map(m => `${m} м`),
           datasets: [
-            { label: 'Давление P (бар)', data: sim.pPts, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.1)', yAxisID: 'y', tension: 0.25 },
-            { label: 'T флюида (°C)', data: sim.tFluidPts, borderColor: '#f59e0b', yAxisID: 'y1', tension: 0.25 },
-            { label: 'T пород (°C)', data: sim.tRockPts, borderColor: '#ef4444', borderDash: [4,4], yAxisID: 'y1', tension: 0.25 }
+            { label: 'Давление P (бар)', data: sim.pPts, borderColor: '#0284c7', backgroundColor: 'rgba(2,132,199,0.08)', yAxisID: 'y', tension: 0.25 },
+            { label: 'T флюида (°C)', data: sim.tFluidPts, borderColor: '#d97706', yAxisID: 'y1', tension: 0.25 },
+            { label: 'T пород (°C)', data: sim.tRockPts, borderColor: '#dc2626', borderDash: [4,4], yAxisID: 'y1', tension: 0.25 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } },
+          plugins: { legend: { labels: { color: '#334155', font: { size: 10 } } } },
           scales: {
-            x: { ticks: { color: '#94a3b8', font: { size: 9 } }, grid: { color: '#1e293b' } },
-            y: { position: 'left', ticks: { color: '#38bdf8', font: { size: 9 } }, grid: { color: '#1e293b' }, title: { display: true, text: 'бар', color: '#38bdf8', font: { size: 10 } } },
-            y1: { position: 'right', ticks: { color: '#f59e0b', font: { size: 9 } }, grid: { drawOnChartArea: false }, title: { display: true, text: '°C', color: '#f59e0b', font: { size: 10 } } }
+            x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: '#e2e8f0' } },
+            y: { position: 'left', ticks: { color: '#0284c7', font: { size: 9 } }, grid: { color: '#e2e8f0' }, title: { display: true, text: 'бар', color: '#0284c7', font: { size: 10 } } },
+            y1: { position: 'right', ticks: { color: '#d97706', font: { size: 9 } }, grid: { drawOnChartArea: false }, title: { display: true, text: '°C', color: '#d97706', font: { size: 10 } } }
           }
         }
       });
@@ -588,46 +648,46 @@
       document.getElementById('moduleHeader').innerHTML = `
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-400 text-xs font-bold mono">Окно №${mod.num}</span>
-            <h1 class="text-base sm:text-lg font-bold text-white">${mod.name}</h1>
+            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-xs font-bold mono">Окно №${mod.num}</span>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900">${mod.name}</h1>
           </div>
-          <p class="text-xs text-slate-400 mt-0.5">${mod.desc}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${mod.desc}</p>
         </div>
-        <span class="badge-status bg-slate-800 text-slate-300 border border-slate-700">Валидация: OK</span>
+        <span class="badge-status bg-emerald-50 text-emerald-700 border border-emerald-200">Валидация: OK</span>
       `;
 
       const body = document.getElementById('moduleBody');
 
       if (mod.id === 'topology') {
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <div class="text-xs font-semibold text-slate-200 flex items-center justify-between">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <div class="text-xs font-semibold text-slate-800 flex items-center justify-between">
               <span>Конфигурация расчётной ветки (Flowpath P&ID)</span>
-              <span class="text-[11px] text-sky-400">Кликните по блоку для перехода к его окну</span>
+              <span class="text-[11px] text-sky-600">Кликните по блоку для перехода к его окну</span>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
               ${[
-                { target: 'bc', title: '1. Пласт (IPR)', sub: `Pпл=${state.bc.pRes} бар`, color: 'border-rose-500/40 bg-rose-950/20 text-rose-300' },
-                { target: 'geometry', title: '2. Ствол / ЭК', sub: `MD=${state.trajectory[state.trajectory.length-1].md} м`, color: 'border-slate-600 bg-slate-800/50 text-slate-200' },
-                { target: 'equipment', title: '3. Мех. добыча', sub: state.equipment.liftType === 'esp' ? state.equipment.espModel : state.equipment.liftType === 'gaslift' ? 'Газлифт' : 'Фонтан', color: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300' },
-                { target: 'geometry', title: '4. Колонна НКТ', sub: `ID=${state.casing[2].id} мм`, color: 'border-sky-500/40 bg-sky-950/20 text-sky-300' },
-                { target: 'thermal', title: '5. Породы / Затруб', sub: `Град. ${state.thermal.geothermGrad}°C/100м`, color: 'border-amber-500/40 bg-amber-950/20 text-amber-300' },
-                { target: 'equipment', title: '6. Устьевой штуцер', sub: `D=${state.equipment.chokeDiam} мм`, color: 'border-amber-500/40 bg-amber-950/20 text-amber-300' },
-                { target: 'bc', title: '7. Выкидной шлейф', sub: `L=${state.bc.flowlineLen} м`, color: 'border-indigo-500/40 bg-indigo-950/20 text-indigo-300' },
-                { target: 'results', title: '8. Сепаратор (Выход)', sub: `Qж=${sim.qLiq.toFixed(1)} м³/сут`, color: 'border-purple-500/40 bg-purple-950/20 text-purple-300' }
+                { target: 'bc', title: '1. Пласт (IPR)', sub: `Pпл=${state.bc.pRes} бар`, color: 'border-rose-200 bg-rose-50 text-rose-800' },
+                { target: 'geometry', title: '2. Ствол / ЭК', sub: `MD=${state.trajectory[state.trajectory.length-1].md} м`, color: 'border-slate-200 bg-slate-50 text-slate-800' },
+                { target: 'equipment', title: '3. Мех. добыча', sub: state.equipment.liftType === 'esp' ? state.equipment.espModel : state.equipment.liftType === 'gaslift' ? 'Газлифт' : 'Фонтан', color: 'border-emerald-200 bg-emerald-50 text-emerald-800' },
+                { target: 'equipment', title: '4. Пакер / Клапаны', sub: `${state.equipment.packerEnabled ? 'Пакер ' : ''}${state.equipment.scssvEnabled ? '+ ПКО' : ''}`, color: 'border-amber-200 bg-amber-50 text-amber-800' },
+                { target: 'thermal', title: '5. Породы / Затруб', sub: `Град. ${state.thermal.geothermGrad}°C/100м`, color: 'border-orange-200 bg-orange-50 text-orange-800' },
+                { target: 'equipment', title: '6. Устьевой штуцер', sub: `D=${state.equipment.chokeDiam} мм`, color: 'border-sky-200 bg-sky-50 text-sky-800' },
+                { target: 'bc', title: '7. Выкидной шлейф', sub: `L=${state.bc.flowlineLen} м`, color: 'border-indigo-200 bg-indigo-50 text-indigo-800' },
+                { target: 'results', title: '8. Сепаратор (Выход)', sub: `Qж=${sim.qLiq.toFixed(1)} м³/сут`, color: 'border-purple-200 bg-purple-50 text-purple-800' }
               ].map(b => `
-                <button data-goto="${b.target}" class="p-3 rounded-xl border ${b.color} text-left hover:brightness-125 transition cursor-pointer">
+                <button data-goto="${b.target}" class="p-3 rounded-xl border ${b.color} text-left hover:shadow-md transition cursor-pointer">
                   <div class="font-semibold">${b.title}</div>
-                  <div class="text-[11px] opacity-80 mono mt-1">${b.sub}</div>
+                  <div class="text-[11px] opacity-85 mono mt-1">${b.sub}</div>
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <h3 class="text-xs font-semibold text-slate-200 mb-2">Что должен содержать модуль топологии в разрабатываемом ПО:</h3>
-            <ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-4">
-              <li>Визуальный редактор графа (узлы: <b>Источник/Пласт</b>, <b>Тройник/Манифольд</b>, <b>Ветка/Трубопровод</b>, <b>Закрытый узел/Зумпф</b>, <b>Приёмник/Сепаратор</b>).</li>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+            <h3 class="text-xs font-semibold text-slate-800 mb-2">Что содержит модуль топологии:</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 list-disc pl-4">
+              <li>Визуальный редактор графа (узлы: <b>Источник/Пласт</b>, <b>Тройник/Манифольд</b>, <b>Ветка/Трубопровод</b>, <b>Приёмник/Сепаратор</b>).</li>
               <li>Поддержка кустовой обвязки: объединение нескольких скважин в один замерный узел (АГЗУ) или сборный коллектор.</li>
               <li>Назначение направлений потока и автоматическая проверка связности графа перед запуском решателя.</li>
             </ul>
@@ -640,23 +700,23 @@
 
       else if (mod.id === 'geometry') {
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider">А. Инклинометрия (Траектория ствола)</h3>
-              <button id="btnAddTraj" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-500 text-white text-xs font-medium cursor-pointer">+ Добавить точку</button>
+              <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider">А. Инклинометрия (Траектория ствола)</h3>
+              <button id="btnAddTraj" class="px-2.5 py-1 rounded bg-sky-600 hover:bg-sky-700 text-white text-xs font-medium cursor-pointer">+ Добавить точку</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="text-slate-400 border-b border-slate-800">
+                <thead class="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
-                    <th class="py-1.5 px-2">Глубина по стволу MD (м)</th>
+                    <th class="py-1.5 px-2">Глубина MD (м)</th>
                     <th class="py-1.5 px-2">Вертикаль TVD (м)</th>
                     <th class="py-1.5 px-2">Зенитный угол (°)</th>
                     <th class="py-1.5 px-2">Азимут (°)</th>
                     <th class="py-1.5 px-2"></th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/70 mono">
+                <tbody class="divide-y divide-slate-200 mono">
                   ${state.trajectory.map((t, idx) => `
                     <tr>
                       <td class="p-1.5"><input type="number" data-traj="${idx}" data-field="md" value="${t.md}" class="input-eng"></td>
@@ -664,7 +724,7 @@
                       <td class="p-1.5"><input type="number" step="0.5" data-traj="${idx}" data-field="inc" value="${t.inc}" class="input-eng"></td>
                       <td class="p-1.5"><input type="number" data-traj="${idx}" data-field="azi" value="${t.azi}" class="input-eng"></td>
                       <td class="p-1.5 text-right">
-                        ${idx > 0 ? `<button data-del-traj="${idx}" class="text-rose-400 hover:text-rose-300 px-1.5 cursor-pointer">✕</button>` : ''}
+                        ${idx > 0 ? `<button data-del-traj="${idx}" class="text-rose-500 hover:text-rose-700 px-1.5 cursor-pointer">✕</button>` : ''}
                       </td>
                     </tr>
                   `).join('')}
@@ -673,11 +733,11 @@
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Б. Конструкция скважины (Колонны и НКТ)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider">Б. Конструкция скважины (Колонны и НКТ)</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="text-slate-400 border-b border-slate-800">
+                <thead class="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
                     <th class="py-1.5 px-2">Элемент</th>
                     <th class="py-1.5 px-2">OD (мм)</th>
@@ -686,13 +746,13 @@
                     <th class="py-1.5 px-2">Шероховатость ε (мкм)</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/70 mono">
+                <tbody class="divide-y divide-slate-200 mono">
                   ${state.casing.map((c, idx) => `
                     <tr>
-                      <td class="p-1.5 font-sans text-slate-200">${c.name}</td>
+                      <td class="p-1.5 font-sans text-slate-800 font-medium">${c.name}</td>
                       <td class="p-1.5"><input type="number" step="0.1" data-cas="${idx}" data-field="od" value="${c.od}" class="input-eng"></td>
                       <td class="p-1.5"><input type="number" step="0.1" data-cas="${idx}" data-field="id" value="${c.id}" class="input-eng"></td>
-                      <td class="p-1.5 text-slate-300">${c.top} – ${c.bottom}</td>
+                      <td class="p-1.5 text-slate-600">${c.top} – ${c.bottom}</td>
                       <td class="p-1.5"><input type="number" data-cas="${idx}" data-field="rough" value="${c.rough}" class="input-eng"></td>
                     </tr>
                   `).join('')}
@@ -701,19 +761,17 @@
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-3">В. Профиль траектории (MD vs TVD)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-3">В. Профиль траектории (MD vs TVD)</h3>
             <div class="relative h-56">
               <canvas id="trajChart"></canvas>
             </div>
           </div>
         `;
 
-        // Bind trajectory inputs
         body.querySelectorAll('input[data-traj]').forEach(inp => {
           inp.addEventListener('change', () => {
-            const idx = Number(inp.dataset.traj);
-            state.trajectory[idx][inp.dataset.field] = Number(inp.value) || 0;
+            state.trajectory[Number(inp.dataset.traj)][inp.dataset.field] = Number(inp.value) || 0;
             renderAll();
           });
         });
@@ -730,8 +788,7 @@
         });
         body.querySelectorAll('input[data-cas]').forEach(inp => {
           inp.addEventListener('change', () => {
-            const idx = Number(inp.dataset.cas);
-            state.casing[idx][inp.dataset.field] = Number(inp.value) || 0;
+            state.casing[Number(inp.dataset.cas)][inp.dataset.field] = Number(inp.value) || 0;
             renderAll();
           });
         });
@@ -744,8 +801,8 @@
             datasets: [{
               label: 'Вертикальная глубина TVD (м)',
               data: state.trajectory.map(t => t.tvd),
-              borderColor: '#38bdf8',
-              backgroundColor: 'rgba(56,189,248,0.12)',
+              borderColor: '#0284c7',
+              backgroundColor: 'rgba(2,132,199,0.1)',
               fill: true,
               tension: 0.2
             }]
@@ -754,10 +811,10 @@
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-              y: { reverse: true, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' }, title: { display: true, text: 'TVD (м)', color: '#94a3b8' } },
-              x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' }, title: { display: true, text: 'MD (м)', color: '#94a3b8' } }
+              y: { reverse: true, ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' }, title: { display: true, text: 'TVD (м)', color: '#64748b' } },
+              x: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' }, title: { display: true, text: 'MD (м)', color: '#64748b' } }
             },
-            plugins: { legend: { labels: { color: '#cbd5e1' } } }
+            plugins: { legend: { labels: { color: '#334155' } } }
           }
         }));
       }
@@ -765,17 +822,17 @@
       else if (mod.id === 'pvt') {
         const p = state.pvt;
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-4 shadow-2xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="block text-slate-400 mb-1">Термодинамическая модель (PVT)</label>
+                <label class="block text-slate-600 font-medium mb-1">Термодинамическая модель (PVT)</label>
                 <select id="pvtModel" class="input-eng">
                   <option value="blackoil" ${p.model === 'blackoil' ? 'selected' : ''}>Black-Oil (3 фазы: Нефть-Газ-Вода)</option>
-                  <option value="eos" ${p.model === 'eos' ? 'selected' : ''}>Композиционная (УРС Пенга-Робинсона / PVTSim tab)</option>
+                  <option value="eos" ${p.model === 'eos' ? 'selected' : ''}>Композиционная (УРС Пенга-Робинсона)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Модель вязкости эмульсии</label>
+                <label class="block text-slate-600 font-medium mb-1">Модель вязкости эмульсии</label>
                 <select id="emulModel" class="input-eng">
                   <option value="Brinkman" ${p.emulsionModel === 'Brinkman' ? 'selected' : ''}>Бринкмана (с точкой инверсии фаз)</option>
                   <option value="Linear">Линейное смешение</option>
@@ -783,34 +840,34 @@
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Плотность дегазированной нефти (кг/м³)</label>
+                <label class="block text-slate-600 font-medium mb-1">Плотность дегазированной нефти (кг/м³)</label>
                 <input id="pvtOilDen" type="number" value="${p.oilDensity}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Относительная плотность газа (по воздуху)</label>
+                <label class="block text-slate-600 font-medium mb-1">Относительная плотность газа (по воздуху)</label>
                 <input id="pvtGasGrav" type="number" step="0.01" value="${p.gasGravity}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Газовый фактор Rs (м³/м³)</label>
+                <label class="block text-slate-600 font-medium mb-1">Газовый фактор Rs (м³/м³)</label>
                 <input id="pvtGor" type="number" value="${p.gor}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Обводнённость WCT (%)</label>
+                <label class="block text-slate-600 font-medium mb-1">Обводнённость WCT (%)</label>
                 <input id="pvtWct" type="number" min="0" max="99" value="${p.wct}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Давление насыщения Pb (бар)</label>
+                <label class="block text-slate-600 font-medium mb-1">Давление насыщения Pb (бар)</label>
                 <input id="pvtPb" type="number" value="${p.pb}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Температура выпадения парафинов WAT (°C)</label>
+                <label class="block text-slate-600 font-medium mb-1">Температура выпадения парафинов WAT (°C)</label>
                 <input id="pvtWat" type="number" step="0.5" value="${p.wat}" class="input-eng mono">
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2">Расчётные кривые PVT: Rs(P) и объёмный коэффициент Bo(P)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-2">Расчётные кривые PVT: Rs(P) и объёмный коэффициент Bo(P)</h3>
             <div class="relative h-60">
               <canvas id="pvtChart"></canvas>
             </div>
@@ -842,18 +899,18 @@
           data: {
             labels: pressures.map(x => `${x} бар`),
             datasets: [
-              { label: 'Газосодержание Rs (м³/м³)', data: rsVals, borderColor: '#fbbf24', yAxisID: 'y', tension: 0.2 },
-              { label: 'Объёмный коэфф. Bo (м³/м³)', data: boVals, borderColor: '#10b981', yAxisID: 'y1', tension: 0.2 }
+              { label: 'Газосодержание Rs (м³/м³)', data: rsVals, borderColor: '#d97706', yAxisID: 'y', tension: 0.2 },
+              { label: 'Объёмный коэфф. Bo (м³/м³)', data: boVals, borderColor: '#059669', yAxisID: 'y1', tension: 0.2 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+            plugins: { legend: { labels: { color: '#334155', font: { size: 11 } } } },
             scales: {
-              x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-              y: { position: 'left', ticks: { color: '#fbbf24' }, grid: { color: '#1e293b' } },
-              y1: { position: 'right', ticks: { color: '#10b981' }, grid: { drawOnChartArea: false } }
+              x: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' } },
+              y: { position: 'left', ticks: { color: '#d97706' }, grid: { color: '#e2e8f0' } },
+              y1: { position: 'right', ticks: { color: '#059669' }, grid: { drawOnChartArea: false } }
             }
           }
         }));
@@ -862,23 +919,23 @@
       else if (mod.id === 'thermal') {
         const th = state.thermal;
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider">А. Геотермия и конструкция теплоизоляции</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <h3 class="text-xs font-semibold text-amber-700 uppercase tracking-wider">А. Геотермия и конструкция теплоизоляции</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label class="block text-slate-400 mb-1">Температура поверхности (°C)</label>
+                <label class="block text-slate-600 font-medium mb-1">Температура поверхности (°C)</label>
                 <input id="thSurf" type="number" step="0.5" value="${th.surfaceTemp}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Геотермический градиент (°C/100м)</label>
+                <label class="block text-slate-600 font-medium mb-1">Геотермический градиент (°C/100м)</label>
                 <input id="thGrad" type="number" step="0.1" value="${th.geothermGrad}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Мощность мерзлоты (м)</label>
+                <label class="block text-slate-600 font-medium mb-1">Мощность мерзлоты (м)</label>
                 <input id="thPerm" type="number" value="${th.permafrostDepth}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Заполнение затруба</label>
+                <label class="block text-slate-600 font-medium mb-1">Заполнение затруба</label>
                 <select id="thAnn" class="input-eng">
                   <option value="oil" ${th.annulusFluid === 'oil' ? 'selected' : ''}>Дегазированная нефть / Вода</option>
                   <option value="gas" ${th.annulusFluid === 'gas' ? 'selected' : ''}>Газ (пониженная теплопередача)</option>
@@ -886,17 +943,17 @@
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Теплопроводность цемента (Вт/м·К)</label>
+                <label class="block text-slate-600 font-medium mb-1">Теплопроводность цемента (Вт/м·К)</label>
                 <input id="thCem" type="number" step="0.05" value="${th.cementLambda}" class="input-eng mono">
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Б. Литологический разрез (Свойства горных пород по TVD)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <h3 class="text-xs font-semibold text-amber-700 uppercase tracking-wider">Б. Литологический разрез (Свойства горных пород по TVD)</h3>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="text-slate-400 border-b border-slate-800">
+                <thead class="text-slate-500 border-b border-slate-200 bg-slate-50">
                   <tr>
                     <th class="py-1.5 px-2">Интервал TVD (м)</th>
                     <th class="py-1.5 px-2">Порода / Литология</th>
@@ -905,11 +962,11 @@
                     <th class="py-1.5 px-2">ρ, кг/м³</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800/70 mono">
+                <tbody class="divide-y divide-slate-200 mono">
                   ${th.layers.map((l, idx) => `
                     <tr>
-                      <td class="p-1.5 text-slate-300">${l.from} – ${l.to}</td>
-                      <td class="p-1.5 font-sans text-slate-200">${l.rock}</td>
+                      <td class="p-1.5 text-slate-600">${l.from} – ${l.to}</td>
+                      <td class="p-1.5 font-sans text-slate-800 font-medium">${l.rock}</td>
                       <td class="p-1.5"><input type="number" step="0.05" data-layer="${idx}" data-field="lambda" value="${l.lambda}" class="input-eng"></td>
                       <td class="p-1.5"><input type="number" data-layer="${idx}" data-field="cp" value="${l.cp}" class="input-eng"></td>
                       <td class="p-1.5"><input type="number" data-layer="${idx}" data-field="rho" value="${l.rho}" class="input-eng"></td>
@@ -943,52 +1000,52 @@
       else if (mod.id === 'bc') {
         const b = state.bc;
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-semibold text-rose-300 uppercase tracking-wider">А. Нижнее граничное условие — Приток из пласта (IPR)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <h3 class="text-xs font-semibold text-rose-700 uppercase tracking-wider">А. Нижнее граничное условие — Приток из пласта (IPR)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label class="block text-slate-400 mb-1">Модель притока (IPR)</label>
+                <label class="block text-slate-600 font-medium mb-1">Модель притока (IPR)</label>
                 <select id="bcIpr" class="input-eng">
                   <option value="vogel" ${b.iprModel === 'vogel' ? 'selected' : ''}>Вогеля (Vogel, 2-фазн.)</option>
                   <option value="linear" ${b.iprModel === 'linear' ? 'selected' : ''}>Линейная (Дарси, PI)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Пластовое давление Pпл (бар)</label>
+                <label class="block text-slate-600 font-medium mb-1">Пластовое давление Pпл (бар)</label>
                 <input id="bcPres" type="number" value="${b.pRes}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Пластовая температура Tпл (°C)</label>
+                <label class="block text-slate-600 font-medium mb-1">Пластовая температура Tпл (°C)</label>
                 <input id="bcTres" type="number" step="0.5" value="${b.tRes}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Коэфф. продуктивности PI (м³/сут/бар)</label>
+                <label class="block text-slate-600 font-medium mb-1">Коэфф. продуктивности PI (м³/сут/бар)</label>
                 <input id="bcPi" type="number" step="0.05" value="${b.pi}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Скин-фактор (S)</label>
+                <label class="block text-slate-600 font-medium mb-1">Скин-фактор (S)</label>
                 <input id="bcSkin" type="number" step="0.5" value="${b.skin}" class="input-eng mono">
               </div>
             </div>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Б. Верхнее граничное условие — Устье и выкидной шлейф</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider">Б. Верхнее граничное условие — Устье и выкидной шлейф</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label class="block text-slate-400 mb-1">Буферное давление Pуст (бар)</label>
+                <label class="block text-slate-600 font-medium mb-1">Буферное давление Pуст (бар)</label>
                 <input id="bcPwh" type="number" step="0.5" value="${b.pWh}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Давление на сепараторе / АГЗУ (бар)</label>
+                <label class="block text-slate-600 font-medium mb-1">Давление на сепараторе / АГЗУ (бар)</label>
                 <input id="bcPsep" type="number" step="0.5" value="${b.pSep}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Длина выкидного шлейфа (м)</label>
+                <label class="block text-slate-600 font-medium mb-1">Длина выкидного шлейфа (м)</label>
                 <input id="bcFlen" type="number" value="${b.flowlineLen}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Внутренний диаметр шлейфа (мм)</label>
+                <label class="block text-slate-600 font-medium mb-1">Внутренний диаметр шлейфа (мм)</label>
                 <input id="bcFid" type="number" value="${b.flowlineId}" class="input-eng mono">
               </div>
             </div>
@@ -1014,20 +1071,21 @@
       else if (mod.id === 'equipment') {
         const eq = state.equipment;
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4">
+          <!-- 1. Способ эксплуатации и насос / газлифт -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-4 shadow-2xs">
             <div>
-              <label class="block text-xs text-slate-400 mb-1.5">Способ эксплуатации скважины</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">1. Способ эксплуатации (Основной лифт)</label>
               <div class="grid grid-cols-3 gap-2 text-xs">
-                <button data-lift="esp" class="py-2 px-3 rounded-lg border font-medium cursor-pointer ${eq.liftType === 'esp' ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-400'}">ЭЦН (УЭЦН)</button>
-                <button data-lift="gaslift" class="py-2 px-3 rounded-lg border font-medium cursor-pointer ${eq.liftType === 'gaslift' ? 'bg-purple-600/20 border-purple-500 text-purple-300' : 'bg-slate-950 border-slate-800 text-slate-400'}">Газлифт</button>
-                <button data-lift="fountain" class="py-2 px-3 rounded-lg border font-medium cursor-pointer ${eq.liftType === 'fountain' ? 'bg-sky-600/20 border-sky-500 text-sky-300' : 'bg-slate-950 border-slate-800 text-slate-400'}">Фонтанный</button>
+                <button data-lift="esp" class="py-2 px-3 rounded-lg border font-semibold cursor-pointer ${eq.liftType === 'esp' ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">ЭЦН (УЭЦН)</button>
+                <button data-lift="gaslift" class="py-2 px-3 rounded-lg border font-semibold cursor-pointer ${eq.liftType === 'gaslift' ? 'bg-purple-50 border-purple-500 text-purple-800' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">Газлифт</button>
+                <button data-lift="fountain" class="py-2 px-3 rounded-lg border font-semibold cursor-pointer ${eq.liftType === 'fountain' ? 'bg-sky-50 border-sky-500 text-sky-800' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">Фонтанный</button>
               </div>
             </div>
 
             ${eq.liftType === 'esp' ? `
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-800">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-slate-200">
                 <div>
-                  <label class="block text-slate-400 mb-1">Типоразмер насоса (Каталог)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Типоразмер насоса (Каталог)</label>
                   <select id="eqEspModel" class="input-eng">
                     <option value="ЭЦН5А-125-2000" ${eq.espModel === 'ЭЦН5А-125-2000' ? 'selected' : ''}>ЭЦН5А-125-2000 (Борец / Новомет)</option>
                     <option value="ЭЦН5-80-1800" ${eq.espModel === 'ЭЦН5-80-1800' ? 'selected' : ''}>ЭЦН5-80-1800</option>
@@ -1035,51 +1093,162 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Частота ЧРП (Гц): <span id="freqLabel" class="text-emerald-400 font-bold mono">${eq.espFreq} Гц</span></label>
-                  <input id="eqEspFreq" type="range" min="35" max="65" step="1" value="${eq.espFreq}" class="w-full accent-emerald-500 mt-2 cursor-pointer">
+                  <label class="block text-slate-600 font-medium mb-1">Частота ЧРП: <span id="freqLabel" class="text-emerald-700 font-bold mono">${eq.espFreq} Гц</span></label>
+                  <input id="eqEspFreq" type="range" min="35" max="65" step="1" value="${eq.espFreq}" class="w-full accent-emerald-600 mt-2 cursor-pointer">
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Глубина спуска ЭЦН (м)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Глубина спуска ЭЦН (м)</label>
                   <input id="eqEspDepth" type="number" value="${eq.espDepth}" class="input-eng mono">
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Эффективность газосепаратора (%)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Эффективность газосепаратора (%)</label>
                   <input id="eqEspSep" type="number" min="0" max="98" value="${eq.espGasSep}" class="input-eng mono">
                 </div>
               </div>
             ` : eq.liftType === 'gaslift' ? `
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-800">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-3 border-t border-slate-200">
                 <div>
-                  <label class="block text-slate-400 mb-1">Глубина рабочего клапана (м)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Глубина рабочего клапана (м)</label>
                   <input id="eqGlDepth" type="number" value="${eq.glDepth}" class="input-eng mono">
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Расход газа (тыс. м³/сут)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Расход газа (тыс. м³/сут)</label>
                   <input id="eqGlRate" type="number" value="${eq.glRate}" class="input-eng mono">
                 </div>
                 <div>
-                  <label class="block text-slate-400 mb-1">Диаметр штуцера клапана (мм)</label>
+                  <label class="block text-slate-600 font-medium mb-1">Диаметр штуцера клапана (мм)</label>
                   <input id="eqGlDiam" type="number" step="0.2" value="${eq.glValveDiam}" class="input-eng mono">
                 </div>
               </div>
             ` : ''}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2 border-t border-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-slate-200">
               <div>
-                <label class="block text-slate-400 mb-1">Диаметр устьевого штуцера (мм)</label>
+                <label class="block text-slate-600 font-medium mb-1">Диаметр устьевого штуцера (мм)</label>
                 <input id="eqChoke" type="number" step="0.5" value="${eq.chokeDiam}" class="input-eng mono">
               </div>
-              <div>
-                <label class="block text-slate-400 mb-1">Глубина установки пакера (м)</label>
-                <input id="eqPacker" type="number" value="${eq.packerDepth}" class="input-eng mono">
+              <div class="flex items-end">
+                <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer pb-1.5">
+                  <input id="eqTms" type="checkbox" ${eq.tmsEnabled ? 'checked' : ''} class="w-4 h-4 accent-sky-600 rounded">
+                  <span>Термоманометрическая система (ТМС)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Компоновка подземного оборудования (Пакер, Клапаны, Обогрев) -->
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-2xs">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-semibold text-slate-800 uppercase tracking-wider">2. Компоновка ствола: Пакер, Клапаны и Спецоборудование</h3>
+              <span class="text-[11px] text-slate-500">Отображается на схеме справа</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <!-- Пакер -->
+              <div class="p-2.5 rounded-lg border ${eq.packerEnabled ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+                    <input id="eqPackerEn" type="checkbox" ${eq.packerEnabled ? 'checked' : ''} class="w-4 h-4 accent-amber-600">
+                    <span>Пакер (Разобщение затрубного пространства)</span>
+                  </label>
+                  ${eq.packerEnabled ? `
+                    <div class="flex items-center gap-2">
+                      <select id="eqPackerType" class="input-eng !w-auto !py-1 text-xs">
+                        <option value="Гидравлический (ПРО-ЯДЖ)" ${eq.packerType.includes('Гидравл') ? 'selected' : ''}>Гидравлический (ПРО-ЯДЖ)</option>
+                        <option value="Механический (ПМ)" ${eq.packerType.includes('Мех') ? 'selected' : ''}>Механический (ПМ)</option>
+                        <option value="Набухающий (МГП)" ${eq.packerType.includes('Набух') ? 'selected' : ''}>Набухающий</option>
+                      </select>
+                      <input id="eqPackerDepth" type="number" value="${eq.packerDepth}" class="input-eng !w-24 !py-1 mono" title="Глубина (м)">
+                      <span class="text-slate-500">м</span>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Клапан-отсекатель (ПКО / SCSSV) -->
+              <div class="p-2.5 rounded-lg border ${eq.scssvEnabled ? 'border-sky-300 bg-sky-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+                    <input id="eqScssvEn" type="checkbox" ${eq.scssvEnabled ? 'checked' : ''} class="w-4 h-4 accent-sky-600">
+                    <span>Клапан-отсекатель (ПКО / SCSSV)</span>
+                  </label>
+                  ${eq.scssvEnabled ? `
+                    <div class="flex items-center gap-2">
+                      <select id="eqScssvState" class="input-eng !w-auto !py-1 text-xs">
+                        <option value="open" ${eq.scssvState === 'open' ? 'selected' : ''}>Открыт (Рабочий режим)</option>
+                        <option value="closed" ${eq.scssvState === 'closed' ? 'selected' : ''}>Закрыт (Аварийная отсечка)</option>
+                      </select>
+                      <input id="eqScssvDepth" type="number" value="${eq.scssvDepth}" class="input-eng !w-20 !py-1 mono">
+                      <span class="text-slate-500">м</span>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Обратный клапан (ОК) -->
+              <div class="p-2.5 rounded-lg border ${eq.checkValveEnabled ? 'border-teal-300 bg-teal-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+                    <input id="eqCvEn" type="checkbox" ${eq.checkValveEnabled ? 'checked' : ''} class="w-4 h-4 accent-teal-600">
+                    <span>Обратный клапан (ОК, над ЭЦН / в НКТ)</span>
+                  </label>
+                  ${eq.checkValveEnabled ? `
+                    <div class="flex items-center gap-2">
+                      <input id="eqCvDepth" type="number" value="${eq.checkValveDepth}" class="input-eng !w-24 !py-1 mono">
+                      <span class="text-slate-500">м</span>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Циркуляционный / Сбивной клапан (SSD) -->
+              <div class="p-2.5 rounded-lg border ${eq.ssdEnabled ? 'border-purple-300 bg-purple-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+                    <input id="eqSsdEn" type="checkbox" ${eq.ssdEnabled ? 'checked' : ''} class="w-4 h-4 accent-purple-600">
+                    <span>Циркуляционный / Сбивной клапан (SSD)</span>
+                  </label>
+                  ${eq.ssdEnabled ? `
+                    <div class="flex items-center gap-2">
+                      <select id="eqSsdState" class="input-eng !w-auto !py-1 text-xs">
+                        <option value="closed" ${eq.ssdState === 'closed' ? 'selected' : ''}>Закрыт</option>
+                        <option value="open" ${eq.ssdState === 'open' ? 'selected' : ''}>Открыт (Циркуляция)</option>
+                      </select>
+                      <input id="eqSsdDepth" type="number" value="${eq.ssdDepth}" class="input-eng !w-20 !py-1 mono">
+                      <span class="text-slate-500">м</span>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Греющий кабель / Дозатор ингибитора -->
+              <div class="p-2.5 rounded-lg border ${eq.heaterEnabled ? 'border-rose-300 bg-rose-50/40' : 'border-slate-200 bg-slate-50'}">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 font-semibold text-slate-800 cursor-pointer">
+                    <input id="eqHeatEn" type="checkbox" ${eq.heaterEnabled ? 'checked' : ''} class="w-4 h-4 accent-rose-600">
+                    <span>Борьба с АСПО / Гидратами (Обогрев или Капилляр)</span>
+                  </label>
+                  ${eq.heaterEnabled ? `
+                    <div class="flex flex-wrap items-center gap-2">
+                      <select id="eqHeatType" class="input-eng !w-auto !py-1 text-xs">
+                        <option value="cable" ${eq.heaterType === 'cable' ? 'selected' : ''}>Греющий кабель (Вт/м)</option>
+                        <option value="inhibitor_wax" ${eq.heaterType === 'inhibitor_wax' ? 'selected' : ''}>Ингибитор парафина (АСПО)</option>
+                        <option value="inhibitor_hydrate" ${eq.heaterType === 'inhibitor_hydrate' ? 'selected' : ''}>Ингибитор гидратов (Метанол)</option>
+                      </select>
+                      <input id="eqHeatDepth" type="number" value="${eq.heaterDepth}" class="input-eng !w-20 !py-1 mono" title="Глубина (м)">
+                      <span class="text-slate-500">м</span>
+                      <input id="eqHeatPower" type="number" value="${eq.heaterPower}" class="input-eng !w-16 !py-1 mono" title="Мощность / Расход">
+                    </div>
+                  ` : ''}
+                </div>
               </div>
             </div>
           </div>
 
           ${eq.liftType === 'esp' ? `
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-              <h3 class="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2">Напорно-расходная характеристика H(Q) при ${eq.espFreq} Гц</h3>
-              <div class="relative h-56">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+              <h3 class="text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-2">Напорно-расходная характеристика H(Q) при ${eq.espFreq} Гц</h3>
+              <div class="relative h-52">
                 <canvas id="espChart"></canvas>
               </div>
             </div>
@@ -1092,6 +1261,7 @@
             renderAll();
           });
         });
+
         if (eq.liftType === 'esp') {
           document.getElementById('eqEspModel').addEventListener('change', e => { state.equipment.espModel = e.target.value; renderAll(); });
           document.getElementById('eqEspFreq').addEventListener('input', e => {
@@ -1110,15 +1280,15 @@
             type: 'line',
             data: {
               labels: qArr.map(q => `${Math.round(q * fr)} м³/сут`),
-              datasets: [{ label: `Напор H (м) @ ${eq.espFreq} Гц`, data: hArr, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.3 }]
+              datasets: [{ label: `Напор H (м) @ ${eq.espFreq} Гц`, data: hArr, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, tension: 0.3 }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: false,
-              plugins: { legend: { labels: { color: '#cbd5e1' } } },
+              plugins: { legend: { labels: { color: '#334155' } } },
               scales: {
-                x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-                y: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' }, title: { display: true, text: 'Напор (м)', color: '#10b981' } }
+                x: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' } },
+                y: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' }, title: { display: true, text: 'Напор (м)', color: '#059669' } }
               }
             }
           }));
@@ -1127,25 +1297,53 @@
           document.getElementById('eqGlRate').addEventListener('change', e => { state.equipment.glRate = Number(e.target.value); renderAll(); });
           document.getElementById('eqGlDiam').addEventListener('change', e => { state.equipment.glValveDiam = Number(e.target.value); renderAll(); });
         }
+
         document.getElementById('eqChoke').addEventListener('change', e => { state.equipment.chokeDiam = Number(e.target.value); renderAll(); });
-        document.getElementById('eqPacker').addEventListener('change', e => { state.equipment.packerDepth = Number(e.target.value); renderAll(); });
+        document.getElementById('eqTms').addEventListener('change', e => { state.equipment.tmsEnabled = e.target.checked; renderAll(); });
+
+        // Completion bindings
+        document.getElementById('eqPackerEn').addEventListener('change', e => { state.equipment.packerEnabled = e.target.checked; renderAll(); });
+        if (eq.packerEnabled) {
+          document.getElementById('eqPackerType').addEventListener('change', e => { state.equipment.packerType = e.target.value; renderAll(); });
+          document.getElementById('eqPackerDepth').addEventListener('change', e => { state.equipment.packerDepth = Number(e.target.value); renderAll(); });
+        }
+        document.getElementById('eqScssvEn').addEventListener('change', e => { state.equipment.scssvEnabled = e.target.checked; renderAll(); });
+        if (eq.scssvEnabled) {
+          document.getElementById('eqScssvState').addEventListener('change', e => { state.equipment.scssvState = e.target.value; renderAll(); });
+          document.getElementById('eqScssvDepth').addEventListener('change', e => { state.equipment.scssvDepth = Number(e.target.value); renderAll(); });
+        }
+        document.getElementById('eqCvEn').addEventListener('change', e => { state.equipment.checkValveEnabled = e.target.checked; renderAll(); });
+        if (eq.checkValveEnabled) {
+          document.getElementById('eqCvDepth').addEventListener('change', e => { state.equipment.checkValveDepth = Number(e.target.value); renderAll(); });
+        }
+        document.getElementById('eqSsdEn').addEventListener('change', e => { state.equipment.ssdEnabled = e.target.checked; renderAll(); });
+        if (eq.ssdEnabled) {
+          document.getElementById('eqSsdState').addEventListener('change', e => { state.equipment.ssdState = e.target.value; renderAll(); });
+          document.getElementById('eqSsdDepth').addEventListener('change', e => { state.equipment.ssdDepth = Number(e.target.value); renderAll(); });
+        }
+        document.getElementById('eqHeatEn').addEventListener('change', e => { state.equipment.heaterEnabled = e.target.checked; renderAll(); });
+        if (eq.heaterEnabled) {
+          document.getElementById('eqHeatType').addEventListener('change', e => { state.equipment.heaterType = e.target.value; renderAll(); });
+          document.getElementById('eqHeatDepth').addEventListener('change', e => { state.equipment.heaterDepth = Number(e.target.value); renderAll(); });
+          document.getElementById('eqHeatPower').addEventListener('change', e => { state.equipment.heaterPower = Number(e.target.value); renderAll(); });
+        }
       }
 
       else if (mod.id === 'solver') {
         const s = state.solver;
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-4 text-xs">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Настройки численного решателя (1D Гидродинамика)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-4 text-xs shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider">Настройки численного решателя (1D Гидродинамика)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-slate-400 mb-1">Гидродинамическая модель</label>
+                <label class="block text-slate-600 font-medium mb-1">Гидродинамическая модель</label>
                 <select id="solPhys" class="input-eng">
                   <option value="twofluid" ${s.physics === 'twofluid' ? 'selected' : ''}>Two-Fluid (3 поля скоростей: Нефть/Вода/Газ + Капли)</option>
                   <option value="driftflux" ${s.physics === 'driftflux' ? 'selected' : ''}>Drift-Flux (Модель дрейфа потока)</option>
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Замыкающие соотношения (Holdup & Трение)</label>
+                <label class="block text-slate-600 font-medium mb-1">Замыкающие соотношения (Holdup & Трение)</label>
                 <select id="solCorr" class="input-eng">
                   <option value="OLGA-S" ${s.correlation === 'OLGA-S' ? 'selected' : ''}>Механистическая (аналог OLGA-S)</option>
                   <option value="Beggs-Brill">Beggs & Brill (наклонные трубы)</option>
@@ -1153,22 +1351,22 @@
                 </select>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Число ячеек расчётной сетки</label>
+                <label class="block text-slate-600 font-medium mb-1">Число ячеек расчётной сетки</label>
                 <input id="solCells" type="number" min="20" max="300" value="${state.mesh.cells}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Время моделирования (сек)</label>
+                <label class="block text-slate-600 font-medium mb-1">Время моделирования (сек)</label>
                 <input id="solTend" type="number" value="${s.tEnd}" class="input-eng mono">
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Мин. / Макс. шаг по времени Δt (с)</label>
+                <label class="block text-slate-600 font-medium mb-1">Мин. / Макс. шаг по времени Δt (с)</label>
                 <div class="flex gap-2">
                   <input id="solDtMin" type="number" step="0.01" value="${s.dtMin}" class="input-eng mono">
                   <input id="solDtMax" type="number" step="0.5" value="${s.dtMax}" class="input-eng mono">
                 </div>
               </div>
               <div>
-                <label class="block text-slate-400 mb-1">Число Куранта (CFL limit)</label>
+                <label class="block text-slate-600 font-medium mb-1">Число Куранта (CFL limit)</label>
                 <input id="solCfl" type="number" step="0.05" max="1" value="${s.cfl}" class="input-eng mono">
               </div>
             </div>
@@ -1180,14 +1378,14 @@
 
       else if (mod.id === 'results') {
         body.innerHTML = `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <h3 class="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2">1. Профиль давления P(MD) и истинного содержания жидкости (Holdup)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+            <h3 class="text-xs font-semibold text-sky-700 uppercase tracking-wider mb-2">1. Профиль давления P(MD) и истинного содержания жидкости (Holdup)</h3>
             <div class="relative h-64">
               <canvas id="resProfileChart"></canvas>
             </div>
           </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <h3 class="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-2">2. Динамика вывода скважины на режим (Transient Trend)</h3>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-2xs">
+            <h3 class="text-xs font-semibold text-emerald-700 uppercase tracking-wider mb-2">2. Динамика вывода скважины на режим (Transient Trend)</h3>
             <div class="relative h-56">
               <canvas id="resTrendChart"></canvas>
             </div>
@@ -1199,18 +1397,18 @@
           data: {
             labels: sim.mdPts.map(m => `${m}м`),
             datasets: [
-              { label: 'Давление P (бар)', data: sim.pPts, borderColor: '#38bdf8', yAxisID: 'y', tension: 0.25 },
-              { label: 'Liquid Holdup (доля)', data: sim.holdupPts, borderColor: '#a855f7', yAxisID: 'y1', tension: 0.25 }
+              { label: 'Давление P (бар)', data: sim.pPts, borderColor: '#0284c7', yAxisID: 'y', tension: 0.25 },
+              { label: 'Liquid Holdup (доля)', data: sim.holdupPts, borderColor: '#7c3aed', yAxisID: 'y1', tension: 0.25 }
             ]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            plugins: { legend: { labels: { color: '#334155' } } },
             scales: {
-              x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-              y: { position: 'left', ticks: { color: '#38bdf8' }, grid: { color: '#1e293b' } },
-              y1: { position: 'right', min: 0, max: 1, ticks: { color: '#a855f7' }, grid: { drawOnChartArea: false } }
+              x: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' } },
+              y: { position: 'left', ticks: { color: '#0284c7' }, grid: { color: '#e2e8f0' } },
+              y1: { position: 'right', min: 0, max: 1, ticks: { color: '#7c3aed' }, grid: { drawOnChartArea: false } }
             }
           }
         }));
@@ -1222,15 +1420,15 @@
           type: 'line',
           data: {
             labels: tLabels,
-            datasets: [{ label: 'Устьевой дебит жидкости Qж (м³/сут)', data: qTrend, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.1)', fill: true, tension: 0.3 }]
+            datasets: [{ label: 'Устьевой дебит жидкости Qж (м³/сут)', data: qTrend, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, tension: 0.3 }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#cbd5e1' } } },
+            plugins: { legend: { labels: { color: '#334155' } } },
             scales: {
-              x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-              y: { ticks: { color: '#10b981' }, grid: { color: '#1e293b' } }
+              x: { ticks: { color: '#64748b' }, grid: { color: '#e2e8f0' } },
+              y: { ticks: { color: '#059669' }, grid: { color: '#e2e8f0' } }
             }
           }
         }));
@@ -1239,35 +1437,35 @@
       else if (mod.id === 'assurance') {
         body.innerHTML = `
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="bg-slate-900 border ${sim.waxDepth > 0 ? 'border-amber-500/50' : 'border-emerald-500/40'} rounded-xl p-4">
+            <div class="bg-white border ${sim.waxDepth > 0 && !sim.waxInhibited ? 'border-amber-300' : 'border-emerald-300'} rounded-xl p-4 shadow-2xs">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-bold text-white">Парафиноотложение (АСПО)</span>
-                <span class="badge-status ${sim.waxDepth > 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">${sim.waxDepth > 0 ? 'Риск' : 'Безопасно'}</span>
+                <span class="font-bold text-slate-900">Парафиноотложение (АСПО)</span>
+                <span class="badge-status ${sim.waxInhibited ? 'bg-emerald-100 text-emerald-800' : sim.waxDepth > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${sim.waxInhibited ? 'Подавлено' : sim.waxDepth > 0 ? 'Риск' : 'Безопасно'}</span>
               </div>
-              <p class="text-slate-300">Порог WAT = <b>${state.pvt.wat}°C</b>. Температура на устье: <b>${sim.tWh.toFixed(1)}°C</b>.</p>
-              <p class="text-slate-400 mt-1">${sim.waxDepth > 0 ? `Зона отложения парафина: интервал 0 – ${sim.waxDepth} м.` : 'Температура потока выше WAT по всему стволу.'}</p>
+              <p class="text-slate-700">Порог WAT = <b>${state.pvt.wat}°C</b>. Температура на устье: <b>${sim.tWh.toFixed(1)}°C</b>.</p>
+              <p class="text-slate-500 mt-1">${sim.waxInhibited ? 'Подаётся ингибитор парафиноотложения через капиллярную трубку.' : sim.waxDepth > 0 ? `Зона отложения парафина: интервал 0 – ${sim.waxDepth} м.` : 'Температура потока выше WAT по всему стволу.'}</p>
             </div>
-            <div class="bg-slate-900 border border-emerald-500/40 rounded-xl p-4">
+            <div class="bg-white border border-emerald-300 rounded-xl p-4 shadow-2xs">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-bold text-white">Гидратообразование</span>
-                <span class="badge-status bg-emerald-500/20 text-emerald-300">Безопасно</span>
+                <span class="font-bold text-slate-900">Гидратообразование</span>
+                <span class="badge-status bg-emerald-100 text-emerald-800">Безопасно</span>
               </div>
-              <p class="text-slate-300">При Pуст = ${state.bc.pWh} бар равновесная температура гидратов ~11.2°C.</p>
-              <p class="text-slate-400 mt-1">Текущая Tуст (${sim.tWh.toFixed(1)}°C) выше кривой гидратообразования.</p>
+              <p class="text-slate-700">При Pуст = ${state.bc.pWh} бар равновесная температура гидратов ~11.2°C.</p>
+              <p class="text-slate-500 mt-1">Текущая Tуст (${sim.tWh.toFixed(1)}°C) выше кривой гидратообразования.</p>
             </div>
-            <div class="bg-slate-900 border border-sky-500/40 rounded-xl p-4">
+            <div class="bg-white border border-sky-200 rounded-xl p-4 shadow-2xs">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-bold text-white">Эрозия (API RP 14E)</span>
-                <span class="badge-status bg-sky-500/20 text-sky-300">0.42 от порога</span>
+                <span class="font-bold text-slate-900">Эрозия (API RP 14E)</span>
+                <span class="badge-status bg-sky-100 text-sky-800">0.42 от порога</span>
               </div>
-              <p class="text-slate-300">Скорость смеси в НКТ не превышает критическую эрозионную скорость.</p>
+              <p class="text-slate-700">Скорость смеси в НКТ не превышает критическую эрозионную скорость.</p>
             </div>
-            <div class="bg-slate-900 border border-purple-500/40 rounded-xl p-4">
+            <div class="bg-white border border-purple-200 rounded-xl p-4 shadow-2xs">
               <div class="flex items-center justify-between mb-2">
-                <span class="font-bold text-white">Гидродинамическое пробкообразование</span>
-                <span class="badge-status bg-purple-500/20 text-purple-300">${sim.regime}</span>
+                <span class="font-bold text-slate-900">Гидродинамическое пробкообразование</span>
+                <span class="badge-status bg-purple-100 text-purple-800">${sim.regime}</span>
               </div>
-              <p class="text-slate-300">Амплитуда пульсаций давления на устье: ±1.4 бар (допустимо).</p>
+              <p class="text-slate-700">Амплитуда пульсаций давления на устье: ±1.4 бар (допустимо).</p>
             </div>
           </div>
         `;
@@ -1281,14 +1479,14 @@
         { title: '3. Флюиды и PVT-модуль', items: ['Black-Oil (Rs, Bo, μo, Bg, Pb) + импорт таблиц .tab', 'Композиционная модель (EOS Пенга-Робинсона / SRK)', 'Реология эмульсий, температура застывания и WAT'] },
         { title: '4. Внешние условия и теплообмен', items: ['Геотермический градиент T(TVD) и вечная мерзлота', 'Литология пород по глубине (λ, Cp, ρ)', 'Теплопередача через цемент, затруб (нефть/газ/ТЛТ) → расчёт U-value'] },
         { title: '5. Граничные условия и приток (IPR)', items: ['Пласт: Pпл, Tпл, модели Дарси, Вогеля, Фетковича, скин-фактор', 'Устье/Выход: заданное Pуст, Pсеп или массовый расход', 'Временные тренды ГУ (закрытие задвижки, изменение давления)'] },
-        { title: '6. Внутрискважинное и устьевое оборудование', items: ['Каталог ЭЦН (H-Q, КПД, ЧРП, газосепаратор, поправка на вязкость)', 'Газлифтные клапаны (пусковые/рабочие), глубина и расход газа', 'Штуцеры (модели критического/докритического истечения), пакеры, SCSSV'] },
+        { title: '6. Внутрискважинное оборудование и компоновка', items: ['Каталог ЭЦН (H-Q, КПД, ЧРП, газосепаратор), Газлифтные клапаны', 'Пакеры (гидравл./мех.), ПКО (SCSSV), обратные и циркуляционные (SSD) клапаны', 'Греющий кабель, капилляр подачи ингибиторов (АСПО/гидраты), ТМС и устьевой штуцер'] },
         { title: '7. Физико-математическое ядро (Решатель)', items: ['1D нестационарные уравнения сохранения массы, импульса и энергии', 'Двухжидкостная модель (Two-Fluid) или Drift-Flux', 'Карты режимов потока, замыкающие корреляции трения и Holdup'] },
         { title: '8. Постпроцессинг и Flow Assurance', items: ['Профили по длине (P, T, Holdup, скорости фаз) и временные тренды', 'Узловой анализ (IPR + VLP)', 'Расчёт зон гидратов, АСПО (парафинов), эрозии и срыва подачи ЭЦН'] }
       ];
       document.getElementById('archModalBody').innerHTML = specs.map(s => `
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
-          <h4 class="font-bold text-sky-400 mb-2">${s.title}</h4>
-          <ul class="space-y-1 text-slate-300 list-disc pl-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <h4 class="font-bold text-sky-700 mb-2">${s.title}</h4>
+          <ul class="space-y-1 text-slate-700 list-disc pl-4">
             ${s.items.map(i => `<li>${i}</li>`).join('')}
           </ul>
         </div>
@@ -1330,15 +1528,15 @@
 
     document.getElementById('btnModeSteady').addEventListener('click', () => {
       state.mode = 'steady';
-      document.getElementById('btnModeSteady').className = 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition';
-      document.getElementById('btnModeTransient').className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('btnModeSteady').className = 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition shadow-sm cursor-pointer';
+      document.getElementById('btnModeTransient').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
       showToast('Режим: Установившийся расчёт (Steady-State)');
     });
 
     document.getElementById('btnModeTransient').addEventListener('click', () => {
       state.mode = 'transient';
-      document.getElementById('btnModeTransient').className = 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition';
-      document.getElementById('btnModeSteady').className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition';
+      document.getElementById('btnModeTransient').className = 'px-2.5 py-1 rounded-md bg-sky-600 text-white font-medium transition shadow-sm cursor-pointer';
+      document.getElementById('btnModeSteady').className = 'px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer';
       showToast('Режим: Динамический расчёт (Transient)');
     });
 
@@ -1347,9 +1545,9 @@
       const log = document.getElementById('solverLog');
       const now = new Date().toLocaleTimeString('ru-RU');
       log.innerHTML = `
-        <div><span class="text-slate-500">[${now}]</span> Старт расчёта (${state.mode === 'transient' ? 'Transient 3600 с' : 'Steady-State'})...</div>
-        <div><span class="text-slate-500">[${now}]</span> Сетка: ${state.mesh.cells} ячеек | Корреляция: ${state.solver.correlation}.</div>
-        <div><span class="text-emerald-400">[${now}]</span> Успешно: Qж=${sim.qLiq.toFixed(1)} м³/сут, Pзаб=${sim.pwf.toFixed(1)} бар.</div>
+        <div><span class="text-slate-400">[${now}]</span> Старт расчёта (${state.mode === 'transient' ? 'Transient 3600 с' : 'Steady-State'})...</div>
+        <div><span class="text-slate-400">[${now}]</span> Сетка: ${state.mesh.cells} ячеек | Корреляция: ${state.solver.correlation}.</div>
+        <div><span class="text-emerald-700 font-medium">[${now}]</span> Успешно: Qж=${sim.qLiq.toFixed(1)} м³/сут, Pзаб=${sim.pwf.toFixed(1)} бар.</div>
       `;
       renderAll();
       showToast('Гидродинамический расчёт выполнен');
@@ -1358,15 +1556,15 @@
     document.getElementById('btnViewSchematic').addEventListener('click', () => {
       document.getElementById('schematicContainer').classList.remove('hidden');
       document.getElementById('quickChartContainer').classList.add('hidden');
-      document.getElementById('btnViewSchematic').className = 'px-2 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer';
-      document.getElementById('btnViewQuickChart').className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white cursor-pointer';
+      document.getElementById('btnViewSchematic').className = 'px-2.5 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer';
+      document.getElementById('btnViewQuickChart').className = 'px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
     });
 
     document.getElementById('btnViewQuickChart').addEventListener('click', () => {
       document.getElementById('schematicContainer').classList.add('hidden');
       document.getElementById('quickChartContainer').classList.remove('hidden');
-      document.getElementById('btnViewQuickChart').className = 'px-2 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer';
-      document.getElementById('btnViewSchematic').className = 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white cursor-pointer';
+      document.getElementById('btnViewQuickChart').className = 'px-2.5 py-0.5 rounded bg-sky-600 text-white font-medium cursor-pointer';
+      document.getElementById('btnViewSchematic').className = 'px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
       renderQuickChart(computeSimulation());
     });
 
@@ -1380,7 +1578,6 @@
       document.getElementById('archModal').classList.add('hidden');
     });
 
-    // Init
     window.addEventListener('DOMContentLoaded', () => {
       renderAll();
     });
